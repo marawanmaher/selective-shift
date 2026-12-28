@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the software and the original UCI dataset separately."
+type: software
+title: "Selective Shift: a paired audit of coverage under image translation"
+authors:
+  - family-names: Youssef
+    given-names: Marawan Maher
+    orcid: "https://orcid.org/0009-0003-6830-940X"
+version: "1.0.0"
+date-released: 2026-12-28
+repository-code: "https://github.com/marawanmaher/selective-shift"
+url: "https://marawanmaher.github.io/selective-shift/"

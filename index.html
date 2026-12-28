@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selective Shift | Marawan Maher Youssef</title>
+  <meta name="description" content="Explore how translating 1,797 handwritten digits changes which cases a selective classifier answers. Reproducible Python experiment by Marawan Maher Youssef.">
+  <link rel="canonical" href="https://marawanmaher.github.io/selective-shift/">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="report.js"></script>
+</head>
+<body>
+<header><a href="https://marawanmaher.github.io/research/">← Marawan Maher Youssef</a>
+  <a href="https://github.com/marawanmaher/selective-shift">Source on GitHub ↗</a></header>
+<main>
+  <p class="label">Selective Shift &nbsp; / &nbsp; Software experiment &nbsp; / &nbsp; 28&nbsp;Dec&nbsp;2026</p>
+  <h1>Same coverage, different digits?</h1>
+  <p class="lede">A classifier answered four more digits after a two-pixel shift. It stopped answering 61 and started answering 65. Change the shift to see what the total hides.</p>
+  <p class="context">Each system sets its cutoff on the same 946 unshifted validation digits. The cutoff stays fixed as the handwriting moves. Coverage is the share of digits that get an answer.</p>
+  <noscript><p>The interactive charts require JavaScript. See the <a href="https://github.com/marawanmaher/selective-shift#what-changed">static results</a>.</p></noscript>
+  <p role="status" id="loading">Loading the published counts…</p>
+  <section hidden id="experiment" aria-label="Results explorer">
+    <div class="controls">
+      <label>Test writers<select id="split"><option value="windep">Held out</option><option value="wdep">From training pool</option></select></label>
+      <label>Images<select id="subset"><option value="all">All digits</option><option value="intact">No clipping at ±4</option></select></label>
+      <label>Validation target<select id="target"><option>70%</option><option>80%</option><option selected>90%</option><option>95%</option><option value="100">100% (forced)</option></select></label>
+    </div>
+    <div class="plots">
+      <div>
+        <h2>Which inputs get an answer?</h2>
+        <div class="legend"><span>Original training</span><span>Augmented training</span></div>
+        <svg role="img" aria-label="Coverage for both classifiers, from four pixels left to four pixels right" viewBox="0 0 500 272" id="plot"></svg>
+        <label for="dx">Horizontal shift <output id="amount" for="dx">+2 px</output></label>
+        <input id="dx" type="range" min="-4" max="4" step="1" value="2">
+      </div>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <h2 id="heading">At this offset</h2>
+        <div id="stats"></div>
+        <p id="delta"></p>
+      </div>
+    </div>
+    <h2>Follow the same digits</h2>
+    <p>Each row starts with the original decision. Each column shows what happened after the shift. A deferral means the system did not answer.</p>
+    <div id="matrices"></div>
+    <details><summary>See every offset in a table</summary><div id="tabular"></div></details>
+  </section>
+  <section class="method">
+    <h2>What this comparison can tell us</h2>
+    <p>Both systems use nearest neighbours. One trains on the original images. The other also sees copies shifted left and right by two pixels. Each input moves on a 32 × 32 grid before it is reduced to 8 × 8. Confidence measures the distance gap between the two closest classes.</p>
+    <p>Augmentation triples the reference set and includes the two-pixel shift. The four-pixel shift tests a larger change. The no-clipping subset keeps only digits that fit even at both extremes. These numbers describe one dataset. Each writer contributed multiple digits.</p>
+    <p><a href="https://github.com/marawanmaher/selective-shift/blob/main/PROTOCOL.md">Protocol and references</a> · <a href="results.csv" download>Download all 360 rows</a> · <a href="https://github.com/marawanmaher/selective-shift#reproduce">Reproduce in Python</a></p>
+  </section>
+</main>
+<footer><p>Data derived from <a href="https://doi.org/10.24432/C50P49">Alpaydin &amp; Kaynak, UCI Optdigits (1998)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bitmaps translated and pooled. <a href="https://github.com/marawanmaher/selective-shift#limits-and-provenance">Provenance and AI assistance</a>.</p></footer>
+</body>
+</html>
