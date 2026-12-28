@@ -6,7 +6,8 @@ authors:
   - family-names: Youssef
     given-names: Marawan Maher
     orcid: "https://orcid.org/0009-0003-6830-940X"
-version: "1.0.0"
+version: "1.0.1"
+license: MIT
 date-released: 2026-12-28
 repository-code: "https://github.com/marawanmaher/selective-shift"
 url: "https://marawanmaher.github.io/selective-shift/"

@@ -29,7 +29,7 @@ The test set contains 1,797 digits from writers outside the training set. Each s
 
 ## Reproduce
 
-Use Python 3.11 with NumPy and a `gzip` executable that supports Unix compress files (tested on macOS). Run from the repository root.
+Use Python 3.11 with NumPy and a `gzip` executable that supports Unix compress files (tested on macOS and Linux). Run from the repository root.
 
 ```sh
 python3.11 -m venv .venv
@@ -67,5 +67,7 @@ The augmented reference set is three times as large and includes the primary off
 [Alpaydin and Kaynak (1998), Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code shifts the original bitmaps, pools pixels and reports derived counts. The source archive stays with UCI. See the [design and related work](PROTOCOL.md).
 
 This independent software experiment grew out of a question from machine vision coursework. It uses a new implementation and public data. An AI assistant designed and implemented this experiment, ran the checks and helped write the report. No claim of peer review is made.
+
+The [MIT licence](LICENSE) covers the software. The original UCI data retain their CC BY 4.0 licence.
 
 [Marawan Maher Youssef](https://marawanmaher.github.io/research/) · [ORCID](https://orcid.org/0009-0003-6830-940X)
